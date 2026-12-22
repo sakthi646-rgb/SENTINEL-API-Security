@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --sentinel-bg: #020604;
+  --sentinel-surface: #050D09;
+  --sentinel-card: #091710;
+  --sentinel-emerald: #003D25;
+  --sentinel-forest: #006B40;
+  --sentinel-primary: #00FF88;
+  --sentinel-neon: #39FF14;
+  --sentinel-mint: #64FFDA;
+  --sentinel-border: #123D29;
+  --sentinel-text: #F0FFF5;
+  --sentinel-muted: #8FAF9D;
+  --sentinel-warning: #FFB020;
+  --sentinel-suspicious: #FF7800;
+  --sentinel-critical: #FF1744;
+  --cursor-x: 50vw;
+  --cursor-y: 50vh;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--sentinel-bg);
+    color: var(--sentinel-text);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--sentinel-surface);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--sentinel-border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--sentinel-primary);
+  }
+}
+
+/* Deep black cyber grid + subtle emerald atmospheric fog */
+.sentinel-grid-bg {
+  background-color: var(--sentinel-bg);
+  background-image:
+    radial-gradient(ellipse 68% 50% at 50% -10%, rgba(0, 107, 64, 0.22), transparent 72%),
+    radial-gradient(ellipse 55% 40% at 90% 100%, rgba(0, 61, 37, 0.2), transparent 70%),
+    linear-gradient(to right, rgba(0, 255, 136, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 255, 136, 0.038) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+}
+
+/* Glassmorphism command-center card with metallic depth & soft hover glow */
+.sentinel-panel {
+  position: relative;
+  background: linear-gradient(150deg, rgba(9, 23, 16, 0.9), rgba(5, 13, 9, 0.94));
+  border: 1px solid var(--sentinel-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(100, 255, 218, 0.06);
+  transition: border-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.sentinel-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(280px circle at var(--card-mx, 50%) var(--card-my, 50%), rgba(0, 255, 136, 0.08), transparent 65%);
+}
+
+.sentinel-panel:hover {
+  border-color: rgba(0, 255, 136, 0.42);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 255, 136, 0.09);
+}
+
+.sentinel-panel:hover::after {
+  opacity: 1;
+}
+
+/* Stat card subtle green metallic gradient */
+.sentinel-stat-card {
+  background: linear-gradient(145deg, rgba(0, 61, 37, 0.36), rgba(9, 23, 16, 0.95) 60%);
+  border: 1px solid var(--sentinel-border);
+}
+
+.sentinel-brand-glow {
+  font-family: 'Orbitron', 'Space Grotesk', sans-serif;
+  text-shadow: 0 0 18px rgba(0, 255, 136, 0.38), 0 0 2px rgba(100, 255, 218, 0.65);
+}
+
+/* Animated magnetic button accent */
+.sentinel-btn-primary {
+  background: linear-gradient(135deg, #00FF88 0%, #00B862 55%, #006B40 100%);
+  color: #020604;
+  font-weight: 700;
+  border: 1px solid rgba(100, 255, 218, 0.45);
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 200ms ease;
+  will-change: transform;
+}
+
+.sentinel-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.07);
+  box-shadow: 0 0 28px rgba(0, 255, 136, 0.36);
+}
+
+/* 3D Holographic Shield Perspective Spin */
+@keyframes shieldFloat3D {
+  0%, 100% {
+    transform: perspective(700px) rotateY(-8deg) rotateX(4deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(700px) rotateY(8deg) rotateX(-3deg) translateY(-6px);
+  }
+}
+
+.sentinel-shield-3d {
+  animation: shieldFloat3D 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes sentinel-laser-scan {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.sentinel-laser-sweep {
+  animation: sentinel-laser-scan 3.4s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sentinel-shield-3d,
+  .sentinel-laser-sweep,
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@media print {
+  aside,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .sentinel-panel {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}
