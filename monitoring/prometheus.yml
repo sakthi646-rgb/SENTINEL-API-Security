@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'sentinel-api-gateway'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['backend:8000']
+    # Configure matching METRICS_API_TOKEN or mount bearer_token_file in production
+    # headers:
+    #   X-Metrics-Token: '${METRICS_API_TOKEN}'
